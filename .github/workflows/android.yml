@@ -25,17 +25,15 @@ jobs:
       - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
-
-      - name: Make gradlew executable (if wrapper jar exists)
-        run: chmod +x gradlew
+          gradle-version: "8.9"
 
       - name: Build Debug APK
         run: |
+          if [ -f gradlew ]; then chmod +x gradlew; fi
           if [ -f gradle/wrapper/gradle-wrapper.jar ]; then
-            ./gradlew assembleDebug --stacktrace --info
+            ./gradlew assembleDebug --stacktrace
           else
-            gradle assembleDebug --stacktrace --info
+            gradle assembleDebug --stacktrace
           fi
 
       - name: Upload Debug APK Artifact
@@ -45,29 +43,31 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
-      - name: Decode Keystore (if signing secrets are configured)
-        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
-        run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > app/release-keystore.jks
-
-      - name: Build Release APK (when signing is configured)
-        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
+      - name: Build Release APK (if signing secrets are configured)
         env:
-          KEYSTORE_FILE: release-keystore.jks
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if [ -f gradle/wrapper/gradle-wrapper.jar ]; then
-            ./gradlew assembleRelease --stacktrace
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > app/release-keystore.jks
+            export KEYSTORE_FILE="release-keystore.jks"
+            if [ -f gradle/wrapper/gradle-wrapper.jar ]; then
+              ./gradlew assembleRelease --stacktrace
+            else
+              gradle assembleRelease --stacktrace
+            fi
           else
-            gradle assembleRelease --stacktrace
+            echo "Skipping Release APK: signing secrets not configured."
           fi
 
       - name: Upload Release APK Artifact
-        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
+        if: ${{ env.KEYSTORE_BASE64 != '' }}
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         uses: actions/upload-artifact@v4
         with:
           name: AdhanPro-Release-APK
           path: app/build/outputs/apk/release/*.apk
-          if-no-files-found: error
+          if-no-files-found: ignore
