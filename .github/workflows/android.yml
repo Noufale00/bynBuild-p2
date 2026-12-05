@@ -27,6 +27,15 @@ jobs:
         with:
           gradle-version: "8.9"
 
+      - name: Verify Gradle Build Files
+        run: |
+          ls -la
+          ls -la app/
+          if [ -f app/build.gradle ]; then
+            echo "WARNING: Legacy app/build.gradle exists alongside app/build.gradle.kts!"
+          fi
+          grep -n "compose" app/build.gradle* || true
+
       - name: Build Debug APK
         run: |
           if [ -f gradlew ]; then chmod +x gradlew; fi
