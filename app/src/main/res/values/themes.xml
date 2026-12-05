@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AdhanPro" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:statusBarColor">#071A13</item>
+        <item name="android:navigationBarColor">#071A13</item>
+        <item name="android:windowBackground">#071A13</item>
+    </style>
+</resources>

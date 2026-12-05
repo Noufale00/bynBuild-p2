@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ADHAN PRO</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_qibla">القبلة</string>
+    <string name="nav_quran">القرآن</string>
+    <string name="nav_adhkar">الأذكار</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <string name="prayer_fajr">الفجر</string>
+    <string name="prayer_sunrise">الشروق</string>
+    <string name="prayer_dhuhr">الظهر</string>
+    <string name="prayer_asr">العصر</string>
+    <string name="prayer_maghrib">المغرب</string>
+    <string name="prayer_isha">العشاء</string>
+
+    <string name="next_prayer">الصلاة القادمة</string>
+    <string name="remaining_time">الوقت المتبقي</string>
+    <string name="status_upcoming">قادمة</string>
+    <string name="status_now">الآن</string>
+    <string name="status_passed">انتهت</string>
+    <string name="last_updated">آخر تحديث: %1$s</string>
+    <string name="refresh_location">تحديث</string>
+    <string name="gps_mode">GPS</string>
+    <string name="manual_mode">يدوي</string>
+
+    <string name="adhan_channel_name">تنبيهات الأذان والصلاة</string>
+    <string name="adhan_channel_desc">إشعارات مواقيت الصلاة وتشغيل الأذان</string>
+    <string name="adhan_notification_title">حان الآن موعد %1$s</string>
+    <string name="adhan_notification_body">حان وقت صلاة %1$s في %2$s</string>
+    <string name="stop_adhan">إيقاف الأذان</string>
+    <string name="test_adhan">تجربة الأذان</string>
+</resources>

@@ -1,45 +1,71 @@
-# أذان — Android source project
+# ADHAN PRO
 
-مشروع Android أصلي بلغة Kotlin يعرض مواقيت الفجر والشروق والظهر والعصر والمغرب والعشاء، ويتيح اختيار مدينة من قائمة مدن جزائرية، ويبرمج إشعارات عند دخول أوقات الصلوات.
+تطبيق أندرويد إسلامي متكامل مبني بلغة **Kotlin** وواجهة **Jetpack Compose (Material 3)** بهوية بصرية داكنة (الأخضر الزمردي الداكن مع الذهبي) ودعم كامل للغتين **العربية (RTL)** و**الإنجليزية (LTR)**.
 
-## فتح وبناء المشروع
-1. ثبّت Android Studio حديثاً مع Android SDK 35 وJDK 17.
-2. فك ضغط `ADHAN_APP.zip` وافتح مجلد `ADHAN_APP` في Android Studio.
-3. انتظر Gradle Sync مع اتصال بالإنترنت لتنزيل المكتبات.
-4. اختر Build > Build Bundle(s) / APK(s) > Build APK(s).
+---
 
-## إعدادات حالية
-- اللغة: العربية واتجاه RTL.
-- المدينة الافتراضية: تلاغمة، ولاية ميلة.
-- طريقة الحساب: Muslim World League.
-- المذهب: Shafi.
-- الحد الأدنى: Android 6.0 (API 23).
+## المميزات الرئيسية
 
-## ملاحظات مهمة
-- هذا مشروع مصدر قابل للفتح والبناء، وليس APK جاهزاً.
-- لا يحتوي حالياً على ملفات صوت أذان أو تشغيل صوتي؛ التنبيه إشعار نصي عند دخول الوقت.
-- المدن المعروضة قائمة أولية؛ اختر أقرب مدينة لك. يمكن إضافة GPS واختيار طرق حساب ومذاهب متعددة لاحقاً.
-- أذونات الإشعارات والمنبه الدقيق تخضع لإعدادات وإصدارات Android. قد يلزم السماح للمنبهات الدقيقة من إعدادات النظام لضمان توقيت أدق.
-- تم تجهيز ملفات المشروع بنيوياً، لكن لم يُنفذ Gradle build في بيئة الإنشاء؛ لذلك يجب إجراء Sync وبناء تجريبي في Android Studio قبل النشر.
+1. **الصفحة الرئيسية ومواقيت الصلاة الحقيقية**
+   - حساب فلكي حقيقي لمواقيت الصلوات الخمس والشروق محلياً على الجهاز (بدون مواقيت ثابتة أو تجريبية).
+   - دعم 8 طرق حساب عالمية وإقليمية (منها وزارة الشؤون الدينية الجزائرية، رابطة العالم الإسلامي، أم القرى، الهيئة المصرية، كراتشي، ISNA، UOIF، ديانت التركية).
+   - دعم المذهب **الشافعي/الجمهور** و**الحنفي** لصلاة العصر.
+   - مراعاة التوقيت المحلي والتوقيت الصيفي (DST) تلقائياً.
+   - تحديد الموقع عبر **GPS** أو اختيار المدينة يدوياً من قاعدة بيانات مدن مدمجة.
+   - عرض التاريخ الهجري (`HijrahDate`) والميلادي، والعد التنازلي المباشر بالثانية للصلاة القادمة.
 
-## Build APK (included build configuration)
+2. **نظام الأذان والتنبيهات في الخلفية**
+   - جدولة دقيقة عبر `AlarmManager` (`setExactAndAllowWhileIdle`) مع مستقبل إعادة التشغيل `BootCompletedReceiver`.
+   - خدمة تشغيل أمامية `AdhanPlaybackService` مع زر إيقاف فوري في الإشعار.
+   - تفعيل/تعطيل الأذان لكل صلاة على حدة، مع خيار التنبيه الكامل أو المختصر أو الصامت.
+   - احترام وضع الصامت وعدم الإزعاج (DND) والتحكم في مستوى الصوت.
+   - يدعم النغمة الهادئة المدمجة، نغمة تنبيه النظام، أو اختيار ملف صوت أذان مخصص من جهازك.
 
-This project includes a GitHub Actions workflow at `.github/workflows/android-build.yml`.
+3. **القبلة والبوصلة**
+   - حساب اتجاه القبلة والمسافة إلى مكة المكرمة باستخدام حساب المثلثات الكروية.
+   - قراءة حساسات البوصلة الحقيقية (`ROTATION_VECTOR` مع بديل `ACCELEROMETER` + `MAGNETIC_FIELD`).
+   - تنبيه المعايرة عند انخفاض الدقة ومعالجة الأجهزة التي لا تحتوي على حساس البوصلة.
 
-### Build on GitHub (no Android Studio required on your phone)
-1. Upload the complete `ADHAN_APP` folder to a GitHub repository.
-2. Open the repository's **Actions** tab.
-3. Select **Android APK Build** and press **Run workflow** (or push to `main` / `master`).
-4. When the workflow succeeds, open its run and download the `adhan-app-debug-apk` artifact. It contains `app-debug.apk`.
+4. **القرآن الكريم (114 سورة)**
+   - فهرس كامل لجميع السور الـ 114 والأجزاء الـ 30 مع بحث فوري بالعربية والإنجليزية.
+   - جلب النص العثماني الموثوق (Tanzil Uthmani) عبر **AlQuran Cloud API** (بدون الحاجة لمفتاح API) مع التحقق من سلامة 114 سورة و6,236 آية وحفظها محلياً للقراءة دون إنترنت.
+   - تكبير وتصغير الخط، وضع القراءة الليلية، وحفظ آخر موضع قراءة.
 
-### Build on a computer
-Requirements: JDK 17 and Gradle 8.9. From the project root run:
+5. **الأذكار والمسبحة الإلكترونية**
+   - أذكار الصباح والمساء، بعد الصلاة، النوم والاستيقاظ، وأدعية متنوعة مع عداد تفاعلي لكل ذكر.
+   - مسبحة إلكترونية تفاعلية مع اهتزاز، أهداف متعددة (33 / 99 / 100 / ∞)، وحفظ المجموع الكلي.
 
+---
+
+## المتطلبات التقنية والبناء
+
+- **JDK 17** (Java & Kotlin JVM Target = 17)
+- **Android Gradle Plugin**: 8.7.3
+- **Kotlin**: 2.0.21
+- **Gradle**: 8.9 (Kotlin DSL)
+- **minSdk**: 26 | **targetSdk / compileSdk**: 35
+
+### فتح المشروع في Android Studio
+1. فك ضغط ملف `AdhanPro.zip`.
+2. افتح Android Studio واختر **Open** ثم حدد مجلد `AdhanPro`.
+3. انتظر مزامنة Gradle (سيقوم Android Studio بتحميل التبعيات تلقائياً وتهيئة Gradle Wrapper إذا لزم الأمر).
+4. اضغط **Run** أو اختر **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
+
+### البناء عبر سطر الأوامر
 ```bash
-./scripts/build-debug-apk.sh
+# إذا كان gradle مثبتاً محلياً:
+gradle wrapper --gradle-version 8.9
+./gradlew assembleDebug
 ```
-
-The generated APK will be at:
+سينتج ملف APK في:
 `app/build/outputs/apk/debug/app-debug.apk`
 
-Note: the workflow builds a debug APK. It does not create a signed release APK for publishing to Google Play.
+### البناء التلقائي عبر GitHub Actions
+يحتوي المشروع على ملف `.github/workflows/android.yml` الذي يقوم تلقائياً عند كل `push` بـ:
+- إعداد **JDK 17** و**Gradle 8.9**.
+- بناء **Debug APK** ورفعه كـ Artifact باسم `AdhanPro-Debug-APK`.
+- بناء وتوقيع **Release APK** عند إضافة الأسرار التالية في إعدادات المستودع (Repository Secrets):
+  - `KEYSTORE_BASE64`
+  - `KEYSTORE_PASSWORD`
+  - `KEY_ALIAS`
+  - `KEY_PASSWORD`
