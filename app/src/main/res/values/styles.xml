@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.Adhan" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#126B55</item>
+        <item name="colorPrimaryVariant">#0B493A</item>
+        <item name="colorSecondary">#D5A94D</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:statusBarColor">#0B493A</item>
+        <item name="android:navigationBarColor">#0B493A</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
