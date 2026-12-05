@@ -21,3 +21,25 @@
 - المدن المعروضة قائمة أولية؛ اختر أقرب مدينة لك. يمكن إضافة GPS واختيار طرق حساب ومذاهب متعددة لاحقاً.
 - أذونات الإشعارات والمنبه الدقيق تخضع لإعدادات وإصدارات Android. قد يلزم السماح للمنبهات الدقيقة من إعدادات النظام لضمان توقيت أدق.
 - تم تجهيز ملفات المشروع بنيوياً، لكن لم يُنفذ Gradle build في بيئة الإنشاء؛ لذلك يجب إجراء Sync وبناء تجريبي في Android Studio قبل النشر.
+
+## Build APK (included build configuration)
+
+This project includes a GitHub Actions workflow at `.github/workflows/android-build.yml`.
+
+### Build on GitHub (no Android Studio required on your phone)
+1. Upload the complete `ADHAN_APP` folder to a GitHub repository.
+2. Open the repository's **Actions** tab.
+3. Select **Android APK Build** and press **Run workflow** (or push to `main` / `master`).
+4. When the workflow succeeds, open its run and download the `adhan-app-debug-apk` artifact. It contains `app-debug.apk`.
+
+### Build on a computer
+Requirements: JDK 17 and Gradle 8.9. From the project root run:
+
+```bash
+./scripts/build-debug-apk.sh
+```
+
+The generated APK will be at:
+`app/build/outputs/apk/debug/app-debug.apk`
+
+Note: the workflow builds a debug APK. It does not create a signed release APK for publishing to Google Play.
